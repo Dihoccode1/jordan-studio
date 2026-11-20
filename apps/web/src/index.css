@@ -204,6 +204,17 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
 }
+.admin-sidebar > a {
+  gap: 8px;
+}
+.admin-sidebar > a > span:first-child {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.admin-sidebar > a > span:last-child {
+  font-size: 16px;
+}
 .admin-content {
   padding: 32px;
   min-width: 0;

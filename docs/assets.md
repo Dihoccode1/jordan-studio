@@ -7,6 +7,6 @@
 | chicago.png       | https://grailshop.ru/products/air-jordan-1-retro-high-og-chicago                      |
 | military-blue.jpg | https://www.kickscrew.com/products/air-jordan-4-retro-military-blue-2024-fv5029-141   |
 | panda.jpeg        | https://thesolesupplier.co.uk/release-dates/nike/air-jordan-1/air-jordan-1-low-panda/ |
-| chicago-pair.jpg  | https://www.kickscrew.com/products/nike-air-jordan-1-retro-high-og-chicago-555088-101 |
+| chicago-pair.jpg  | https://theplugandplay.co.za/products/air-jordan-1-high-chicago-lost-and-found        |
 
 Quyền hình ảnh thuộc chủ sở hữu tương ứng. Dùng ảnh riêng hoặc ảnh được cấp phép trước khi chuyển từ đồ án sang kinh doanh.
