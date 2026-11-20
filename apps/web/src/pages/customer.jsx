@@ -11,6 +11,7 @@ import {
   ChevronLeft,
 } from "lucide-react";
 import { toast } from "sonner";
+import { QRCodeSVG } from "qrcode.react";
 import { api, imageUrl } from "@/lib/api";
 import { useApp, useQuery } from "@/lib/state";
 import { money, dateTime, statuses, cn } from "@/lib/utils";
@@ -859,6 +860,23 @@ export function OrderDetail({ admin = false }) {
                     ) : (
                       <>
                         <div className="mb-5 border bg-neutral-50 p-4 text-sm">
+                          <div className="mb-4 flex justify-center bg-white p-3">
+                            <QRCodeSVG
+                              value={JSON.stringify({
+                                mode: "DEMO_ONLY",
+                                order: o.code,
+                                amount: o.total,
+                                currency: "VND",
+                              })}
+                              size={164}
+                              marginSize={4}
+                              level="M"
+                              title="QR chuyển khoản mô phỏng, không dùng thanh toán thật"
+                            />
+                          </div>
+                          <p className="mb-3 font-medium">
+                            QR mô phỏng · Không chuyển tiền thật
+                          </p>
                           <p>Nội dung: {o.code}</p>
                           <p className="mt-2">Số tiền: {money(o.total)}</p>
                           <p className="mt-2 text-neutral-500">

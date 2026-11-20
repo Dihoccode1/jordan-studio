@@ -2,6 +2,15 @@
 
 Cửa hàng Jordan full stack bằng **JavaScript**, **React + Vite + Tailwind CSS + shadcn/ui**, **Express** và **PostgreSQL**. Hai vai trò User/Admin; tồn theo size EU và màu. Thanh toán và giao hàng mô phỏng.
 
+## Bản demo trực tuyến
+
+- Cửa hàng: https://jordan-studio-eight.vercel.app
+- Quản trị: https://jordan-studio-eight.vercel.app/admin
+- API: https://jordan-studio-api.onrender.com/api/health
+- Source riêng tư: https://github.com/Dihoccode1/jordan-studio
+
+Thông tin đăng nhập online được lưu riêng tại `.local/demo-online-access.txt` trên máy đã dựng dự án, không được commit. Tài khoản Admin là `admin@jordan.local`, khách demo là `user@jordan.local`. Các nút thanh toán và QR chỉ dùng mô phỏng, không chuyển tiền thật.
+
 ## Bắt đầu
 
 Yêu cầu Node >=22.12, npm và PostgreSQL. Từ thư mục gốc:
