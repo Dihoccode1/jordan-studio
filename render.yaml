@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: jordan-studio-api
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci --omit=dev --workspace=apps/api
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.1
+      - key: NODE_ENV
+        value: production
+      - key: DB_SSL
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: WEB_ORIGIN
+        sync: false
+      - key: SESSION_DAYS
+        value: "7"
