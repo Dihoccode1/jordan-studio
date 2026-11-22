@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Link,
   NavLink,
@@ -22,6 +22,9 @@ import {
   Ticket,
   Truck,
   ChartNoAxesCombined,
+  ChevronDown,
+  KeyRound,
+  History,
 } from "lucide-react";
 import { useApp } from "@/lib/state";
 import { Button } from "./ui/button";
@@ -59,8 +62,25 @@ export function Logo({ light = false }) {
 export function StoreLayout() {
   const { user, cart, logout } = useApp(),
     [menu, setMenu] = useState(false),
-    [search, setSearch] = useState(false);
+    [search, setSearch] = useState(false),
+    [accountMenu, setAccountMenu] = useState(false);
   const navigate = useNavigate();
+  const accountMenuRef = useRef(null);
+  useEffect(() => {
+    function closeAccountMenu(event) {
+      if (!accountMenuRef.current?.contains(event.target))
+        setAccountMenu(false);
+    }
+    function closeOnEscape(event) {
+      if (event.key === "Escape") setAccountMenu(false);
+    }
+    document.addEventListener("pointerdown", closeAccountMenu);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeAccountMenu);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
   const count = cart.reduce((s, x) => s + x.quantity, 0);
   return (
     <>
@@ -95,11 +115,79 @@ export function StoreLayout() {
             >
               <Search className="size-5" />
             </Button>
-            <Button size="icon" variant="ghost" asChild>
-              <Link to={user ? "/account" : "/login"} aria-label="Tài khoản">
-                <UserRound className="size-5" />
-              </Link>
-            </Button>
+            {user ? (
+              <div className="relative" ref={accountMenuRef}>
+                <Button
+                  variant="ghost"
+                  aria-label="Menu tài khoản"
+                  aria-haspopup="menu"
+                  aria-expanded={accountMenu}
+                  onClick={() => setAccountMenu((open) => !open)}
+                >
+                  <UserRound className="size-5" />
+                  <span className="hidden max-w-28 truncate sm:inline">
+                    {user.name}
+                  </span>
+                  <ChevronDown className="size-4" />
+                </Button>
+                {accountMenu && (
+                  <div
+                    role="menu"
+                    aria-label="Tùy chọn tài khoản"
+                    className="absolute right-0 top-full z-50 mt-2 w-64 rounded-md border bg-white p-2 shadow-lg"
+                  >
+                    <div className="border-b px-3 py-2.5">
+                      <p className="truncate text-sm font-semibold">
+                        {user.name}
+                      </p>
+                      <p className="truncate text-xs text-neutral-500">
+                        {user.email}
+                      </p>
+                    </div>
+                    <Link
+                      role="menuitem"
+                      to="/account"
+                      onClick={() => setAccountMenu(false)}
+                      className="flex items-center gap-3 rounded px-3 py-2.5 text-sm hover:bg-neutral-100"
+                    >
+                      <UserRound className="size-4" /> Thông tin cá nhân
+                    </Link>
+                    <Link
+                      role="menuitem"
+                      to="/account#password"
+                      onClick={() => setAccountMenu(false)}
+                      className="flex items-center gap-3 rounded px-3 py-2.5 text-sm hover:bg-neutral-100"
+                    >
+                      <KeyRound className="size-4" /> Đổi mật khẩu
+                    </Link>
+                    <Link
+                      role="menuitem"
+                      to="/orders"
+                      onClick={() => setAccountMenu(false)}
+                      className="flex items-center gap-3 rounded px-3 py-2.5 text-sm hover:bg-neutral-100"
+                    >
+                      <History className="size-4" /> Đơn hàng của tôi
+                    </Link>
+                    {user.role === "ADMIN" && (
+                      <Link
+                        role="menuitem"
+                        to="/admin"
+                        onClick={() => setAccountMenu(false)}
+                        className="flex items-center gap-3 rounded px-3 py-2.5 text-sm hover:bg-neutral-100"
+                      >
+                        <LayoutDashboard className="size-4" /> Quản trị cửa hàng
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Button size="icon" variant="ghost" asChild>
+                <Link to="/login" aria-label="Đăng nhập tài khoản">
+                  <UserRound className="size-5" />
+                </Link>
+              </Button>
+            )}
             <Button variant="ghost" className="relative" asChild>
               <Link to="/cart" aria-label={`Giỏ hàng ${count} sản phẩm`}>
                 <ShoppingBag className="size-5" />

@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useNavigate, useLocation, useParams } from "react-router-dom";
 import {
   Trash2,
@@ -949,7 +949,14 @@ export function OrderDetail({ admin = false }) {
 export function Account() {
   const { user, setUser, logout } = useApp();
   const navigate = useNavigate();
+  const location = useLocation();
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (location.hash === "#password")
+      document
+        .getElementById("password")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [location.pathname, location.hash]);
   async function profile(e) {
     e.preventDefault();
     setBusy(true);
@@ -1000,7 +1007,7 @@ export function Account() {
         </p>
       )}
       <div className="grid gap-10 md:grid-cols-2">
-        <form className="panel form-grid p-6" onSubmit={profile}>
+        <form id="profile" className="panel form-grid p-6" onSubmit={profile}>
           <h2 className="text-xl font-semibold">Thông tin cá nhân</h2>
           <Field label="Email">
             <Input value={user.email} disabled />
@@ -1052,7 +1059,11 @@ export function Account() {
             </Button>
           )}
         </form>
-        <form className="panel form-grid h-fit p-6" onSubmit={password}>
+        <form
+          id="password"
+          className="panel form-grid h-fit scroll-mt-28 p-6"
+          onSubmit={password}
+        >
           <h2 className="text-xl font-semibold">Đổi mật khẩu</h2>
           <Field label="Mật khẩu hiện tại">
             <Input
